@@ -9,7 +9,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# TERA CONTACT - HAR JAGAH DIKHEGA
 PHONE = "6266640654"
 WHATSAPP_LINK = "https://wa.me/916266640654?text=Hi%20Divya!%20Mujhe%20Road%20Se%20Bijli%20Project%20Ke%20Baare%20Me%20Baat%20Karni%20Hai"
 INSTA = "divya_chouhan.21"
@@ -30,7 +29,6 @@ st.sidebar.success("🔴 OFFICIAL WEBSITE")
 if menu == "🏠 Home":
     st.title("⚡ ROAD SE BIJLI")
     st.subheader("By Divya Chouhan | Indore Ki Beti Ka Original Idea")
-    st.warning("⚠️ YE PROJECT SIRF DIVYA CHOUHAN KA HAI. Copy karna mana hai. Patent Pending Hai.")
     st.write(f"**📞 Contact Divya Direct:** Call - {PHONE} | WhatsApp - [Yahan Click Karo]({WHATSAPP_LINK}) | Insta - @{INSTA} | Email - {EMAIL}")
     st.write("---")
     c1, c2, c3, c4 = st.columns(4)
@@ -86,7 +84,6 @@ elif menu == "⚙️ Technology":
     st.write("Step 2: Mera Special Piezo Sensor Voltage Banata Hai")
     st.write("Step 3: Battery Me Store Hota Hai")
     st.write("Step 4: Raat Ko Light, Signal, CCTV Chalta Hai")
-    st.warning("Technology ka pura secret sirf Founder Divya Chouhan ke paas hai. Copy karne wale ko pura system nahi milega.")
     st.write("Sensor: PZT Crystal | Life: 10+ Saal | Warranty: 5 Saal | Waterproof: Yes")
     st.write(f"Technology samajhni hai to Divya se baat karo: **{PHONE}**")
 
@@ -100,7 +97,6 @@ elif menu == "💰 Cost & Fayda":
 
 elif menu == "🛒 Price & Order":
     st.title("🛒 Price & Order - Sirf Divya Se Milega")
-    st.warning("⚠️ Nakli se bacho! Ye project sirf is Official Website se order karo. Divya khud baat karegi.")
     c1, c2, c3 = st.columns(3)
     with c1: st.write("**DEMO PACK**\n\n100 Meter\n\nRs 75,000")
     with c2: st.write("**SOCIETY PACK ⭐**\n\n1 KM\n\nRs 7,00,000")
@@ -169,4 +165,4 @@ elif menu == "📞 Contact Divya":
         if name=="" or phone=="": st.warning("Naam aur Number to likh do!")
         else: st.success(f"Thanks {name}! Tumhara message Divya ko mil gaya. Divya {phone} pe khud call karegi.")
     st.write("---")
-    st.write("**© 2026 Road Se Bijli by Divya Chouhan. All Rights Reserved. Copy Karna Mana Hai.**")
+    st.write("**© 2026 Road Se Bijli by Divya Chouhan. All Rights Reserved.**")
