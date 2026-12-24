@@ -2,14 +2,12 @@ import streamlit as st
 
 st.set_page_config(page_title="Road Se Bijli - Indore", page_icon="⚡", layout="wide")
 
-# Sidebar - Website Menu
-menu = st.sidebar.radio("Menu", ["Home", "Live Calculator", "Kaise Kaam Karta Hai", "Cost aur Fayda", "Contact"])
+menu = st.sidebar.radio("Menu", ["Home", "Live Calculator", "Kaise Kaam Karta Hai", "Cost aur Fayda", "Price & Order", "Contact"])
 st.sidebar.write("---")
 st.sidebar.write("Project: Road Se Bijli")
 st.sidebar.write("City: Indore, MP")
-st.sidebar.write("Made for Real Problem")
+st.sidebar.write("For: Nagar Nigam & Builders")
 
-# HOME
 if menu == "Home":
     st.title("Road Se Bijli")
     st.subheader("Gadi Chalegi, To Light Jalegi - Indore Ke Liye Real Solution")
@@ -24,14 +22,12 @@ if menu == "Home":
     with col3:
         st.metric("Ghar Chal Sakte Hai", "150+ Ghar")
     st.write("---")
-    st.subheader("Problem Kya Hai?")
-    st.write("1. Indore me light ka bill badhta ja raha hai.")
-    st.write("2. Street light raat bhar jalti hai, bill nagar nigam deta hai.")
-    st.write("3. Gadiyo ka dabav aur vibration waste ho jata hai.")
-    st.subheader("Hamara Solution")
-    st.write("Road ke neeche Piezoelectric sensor lagayenge. Jab gadi uske upar se jayegi, dabav se bijli banegi. Wo bijli battery me store hogi aur raat ko street light jalayegi.")
+    st.subheader("Kiske Liye Hai Ye?")
+    st.write("1. Nagar Nigam - Street Light ka bill bachane ke liye")
+    st.write("2. Builder / Society - Society ki light free karne ke liye")
+    st.write("3. School / College - Demo Model ke liye")
+    st.success("3 Mahine Me Paisa Vasool - Uske Baad Pure Fayda!")
 
-# CALCULATOR
 elif menu == "Live Calculator":
     st.title("Live Calculator - Real Data")
     st.write("Apni sadak ka data daalo, dekho kitni bijli banegi.")
@@ -45,16 +41,12 @@ elif menu == "Live Calculator":
         default_cars = 70000
     else:
         default_cars = 20000
-
     cars = st.number_input("1 Din Me Kitni Gadiya?", value=default_cars)
     avg_weight = st.slider("Gadi Ka Average Weight (kg)", 100, 5000, 1200)
     length = st.slider("Road Ki Lambai (KM)", 1, 10, 1)
-
-    # Real Formula: Energy = cars * weight * 0.00002 * length
     energy = cars * avg_weight * 0.00002 * length
     homes = int(energy / 8)
     saving = int(energy * 8)
-
     st.success(f"Total Bijli: {energy:.0f} Unit / Din")
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -64,14 +56,6 @@ elif menu == "Live Calculator":
     with col3:
         st.metric("Street Light", f"{int(energy/2)} Light")
 
-    if energy > 1000:
-        st.write("Ye road poora area roshan kar sakta hai!")
-    elif energy > 300:
-        st.write("Achi bijli ban rahi hai, 1 mohalla chal jayega.")
-    else:
-        st.write("Gadiya badhao ya road lamba karo, bijli badhegi.")
-
-# KAISE KAAM
 elif menu == "Kaise Kaam Karta Hai":
     st.title("Kaise Kaam Karta Hai?")
     st.write("---")
@@ -88,7 +72,6 @@ elif menu == "Kaise Kaam Karta Hai":
     st.write("Material: PZT Crystal + Asphalt Road")
     st.write("Life: 10+ Saal")
 
-# COST
 elif menu == "Cost aur Fayda":
     st.title("Cost aur Fayda - 1 KM Ke Liye")
     st.write("---")
@@ -107,7 +90,43 @@ elif menu == "Cost aur Fayda":
         st.write("Pollution: Zero")
     st.success("Isliye ye project Indore Nagar Nigam ke liye perfect hai.")
 
-# CONTACT
+elif menu == "Price & Order":
+    st.title("Price & Order - Abhi Book Karo")
+    st.write("Apne liye sahi package chuno, order karo.")
+    st.write("---")
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.subheader("Demo Pack")
+        st.write("100 Meter Road")
+        st.write("School / Exhibition Ke Liye")
+        st.write("Price: Rs 75,000")
+        st.write("Bijli: 120 Unit / Din")
+    with col2:
+        st.subheader("Society Pack - Builder Ke Liye")
+        st.write("1 KM Road")
+        st.write("1 Society / Mohalla Ke Liye")
+        st.write("Price: Rs 7,00,000")
+        st.write("Bijli: 1200 Unit / Din")
+        st.write("150 Ghar + Street Light Free")
+    with col3:
+        st.subheader("City Pack - Nagar Nigam Ke Liye")
+        st.write("10 KM Road")
+        st.write("Pure Area Ke Liye")
+        st.write("Price: Baat Karke Fix Hoga")
+        st.write("Bijli: 12,000 Unit / Din")
+    st.write("---")
+    st.subheader("Order Form")
+    name = st.text_input("Tumhara / Company Ka Naam")
+    phone = st.text_input("Mobile Number")
+    typ = st.selectbox("Tum Kaun Ho?", ["Nagar Nigam", "Builder / Society", "School / College", "Aur Koi"])
+    pack = st.selectbox("Kaunsa Pack Chahiye?", ["Demo Pack - Rs 75,000", "Society Pack - Rs 7,00,000", "City Pack - Baat Karni Hai"])
+    km = st.number_input("Kitne KM Road Pe Lagana Hai?", min_value=1, value=1)
+    if st.button("Order Bhejo"):
+        if name == "" or phone == "":
+            st.warning("Naam aur Number to likh do!")
+        else:
+            st.success(f"Thanks {name}! Tumhara {pack} ka order mil gaya. Hum {phone} pe call karke baat karenge. {km} KM ke liye team aayegi.")
+
 elif menu == "Contact":
     st.title("Contact / Feedback")
     st.write("Apna feedback do, hum aapse contact karenge.")
