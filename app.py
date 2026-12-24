@@ -26,7 +26,6 @@ st.sidebar.success("🔴 OFFICIAL WEBSITE")
 
 if menu == "🏠 Home":
     st.title("⚡ ROAD SE BIJLI")
-    st.subheader("Indore Ki Pehli Bijli Banane Wali Sadak | By Divya Chouhan")
     st.write("Maine ye project isliye banaya taaki Indore ki sadke sirf gadiya na chalaye, bijli bhi banaye, aur kisi ka light ka bill na aaye.")
     st.write(f"**📞 Divya Se Direct Baat Karo:** {PHONE} | [WhatsApp Karo]({WHATSAPP_LINK}) | Insta @{INSTA}")
     st.write("---")
