@@ -1,29 +1,20 @@
 import streamlit as st
 
 st.set_page_config(page_title="Road Se Bijli", page_icon="⚡")
-st.title("⚡ Road Se Bijli - Smart Speed Breaker")
-st.write("Bina Solar, Bina Light - Sirf Gaadiyon Se Bijli!")
+st.title("Road Se Bijli - Gadi Se Light")
 
-if "gaadi" not in st.session_state:
-    st.session_state.gaadi = 0
-    st.session_state.bijli = 0
+st.write("Gadi chalegi to light jalegi!")
 
-col1, col2, col3 = st.columns(3)
-col1.metric("🚗 Gaadi Guzri", st.session_state.gaadi)
-col2.metric("⚡ Bijli Bani", f"{st.session_state.bijli} Watt")
-col3.metric("💡 Street Light", f"{st.session_state.bijli // 20} Jal Rahi")
+speed = st.slider("Gadi ki speed (km/h)", 0, 120, 40)
+cars = st.number_input("1 ghante me kitni gadiyan gayi?", min_value=0, value=50)
 
-if st.button("🚗 GAADI GUZRI - Dabao!"):
-    st.session_state.gaadi += 1
-    st.session_state.bijli += 15
-    st.balloons()
-    st.success("Dhak! Speed Breaker Daba! Bijli Ban Gayi!")
+if st.button("Bijli Banao"):
+    total_energy = speed * cars * 0.05
+    st.success(f"Total Bijli Bani: {total_energy:.1f} units")
 
-st.write("---")
-st.write("Jitni zyada gaadi, utni zyada bijli!")
-st.progress(min(st.session_state.bijli, 100) / 100)
-
-if st.session_state.bijli >= 20:
-    st.write("💡💡 Street Light JAL GAYI!")
-else:    
-    st.write("🌑 Abhi light ke liye gadi chahiye" ")
+    if total_energy > 100:
+        st.write("Wah! Pure mohalle ki light jal jayegi!")
+    elif total_energy > 20:
+        st.write("Achi bijli bani hai! 2-3 ghar chal jayenge.")
+    else:
+        st.write("Abhi light ke liye aur gadi chahiye")
